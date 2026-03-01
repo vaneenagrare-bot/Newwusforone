@@ -1,0 +1,609 @@
+/* CSS Variables */
+:root {
+    --blush-pink: #FFB6C1;
+    --rose-red: #FF6B9D;
+    --cream: #FFF5EE;
+    --gold: #FFD700;
+    --dark-text: #4A4A4A;
+    --light-gray: #F0F0F0;
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.background-gradient {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--blush-pink) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* Envelope Styles */
+.envelope-container {
+    position: relative;
+    width: 400px;
+    height: 300px;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: default;
+    transition: transform 0.3s ease;
+}
+
+.envelope.opened {
+    cursor: pointer;
+}
+
+.envelope.opened:hover {
+    transform: scale(1.05);
+}
+
+.envelope.dropping {
+    animation: dropDown 2s ease-in forwards;
+}
+
+/* Instruction Text */
+.instruction-text {
+    position: absolute;
+    top: 68%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    color: var(--rose-red);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.instruction-text.visible {
+    opacity: 1;
+}
+
+.envelope-body {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: white;
+    border: 2px solid var(--rose-red);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to bottom, var(--blush-pink), white);
+    border: 2px solid var(--rose-red);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    transform-origin: top center;
+    z-index: 2;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transition: transform 1.5s ease-in-out;
+    pointer-events: none;
+}
+
+.envelope-flap.open {
+    transform: rotateX(-180deg);
+}
+
+.lock-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 48px;
+    color: var(--gold);
+    z-index: 3;
+    cursor: pointer;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    transition: opacity 1s ease-in-out;
+}
+
+.lock-icon:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.lock-icon.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Letter Styles */
+.letter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    height: auto;
+    max-height: 75vh;
+    background: var(--cream);
+    border: 1px solid var(--rose-red);
+    border-radius: 5px;
+    padding: 30px;
+    opacity: 0;
+    z-index: 1;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+    overflow-x: hidden;
+    pointer-events: none;
+}
+
+.letter.visible {
+    animation: slideUp 1.5s ease-out forwards, moveForward 1s 1.5s ease-out forwards;
+    pointer-events: auto;
+}
+
+.letter.enlarged {
+    transform: translate(-50%, -50%) scale(1.15);
+    max-width: 650px;
+    max-height: 85vh;
+    transition: transform 0.8s ease-out, max-width 0.8s ease-out, max-height 0.8s ease-out;
+}
+
+.letter-content {
+    font-family: 'Lato', sans-serif;
+    color: var(--dark-text);
+    text-align: center;
+}
+
+.letter-content h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--rose-red);
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+.letter-content p {
+    font-size: 20px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.button-container {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.yes-button,
+.no-button {
+    padding: 15px 40px;
+    font-size: 18px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.yes-button {
+    background: var(--rose-red);
+    color: white;
+    transform: scale(1);
+    z-index: 2;
+    position: relative;
+}
+
+.yes-button:hover {
+    background: #FF5585;
+    transform: scale(1.05);
+}
+
+.no-button {
+    background: var(--light-gray);
+    color: var(--dark-text);
+    z-index: 1;
+    position: relative;
+}
+
+.no-button:hover {
+    background: #E0E0E0;
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-container {
+    position: relative;
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 32px;
+    cursor: pointer;
+    color: var(--dark-text);
+    transition: color 0.3s ease;
+}
+
+.modal-close:hover {
+    color: var(--rose-red);
+}
+
+.modal-content {
+    text-align: center;
+}
+
+.modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--rose-red);
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+.modal-content p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: var(--dark-text);
+}
+
+.modal-button {
+    padding: 15px 40px;
+    font-size: 18px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    background: var(--rose-red);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.modal-button:hover {
+    background: #FF5585;
+    transform: scale(1.05);
+}
+
+/* Word Hunt Game Styles */
+.game-container {
+    width: 100%;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.timer,
+.score {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--rose-red);
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.grid-cell {
+    aspect-ratio: 1;
+    background: var(--cream);
+    border: 2px solid var(--rose-red);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dark-text);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.grid-cell:hover {
+    background: var(--blush-pink);
+    transform: scale(1.05);
+}
+
+.grid-cell.selected {
+    background: var(--rose-red);
+    color: white;
+    transform: scale(1.1);
+}
+
+.current-word-display {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: var(--light-gray);
+    border-radius: 10px;
+    min-height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.current-word {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--rose-red);
+    letter-spacing: 2px;
+}
+
+.game-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.game-button {
+    padding: 12px 30px;
+    font-size: 16px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.submit-button {
+    background: var(--rose-red);
+    color: white;
+}
+
+.submit-button:hover {
+    background: #FF5585;
+    transform: scale(1.05);
+}
+
+.clear-button {
+    background: var(--light-gray);
+    color: var(--dark-text);
+}
+
+.clear-button:hover {
+    background: #E0E0E0;
+    transform: scale(1.05);
+}
+
+.used-words {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.used-words h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: var(--rose-red);
+}
+
+.words-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.word-tag {
+    padding: 5px 12px;
+    background: var(--blush-pink);
+    color: white;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Hearts Confetti */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.heart {
+    position: absolute;
+    font-size: 30px;
+    animation: heartFall 5s ease-in forwards;
+    opacity: 0.8;
+}
+
+/* Animations */
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 50%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+@keyframes moveForward {
+    from {
+        z-index: 1;
+    }
+    to {
+        z-index: 10;
+    }
+}
+
+@keyframes dropDown {
+    0% {
+        transform: translateY(0);
+    }
+    25% {
+        transform: translateY(20%);
+    }
+    100% {
+        transform: translateY(300%);
+        opacity: 0;
+    }
+}
+
+@keyframes heartFall {
+    0% {
+        top: -10%;
+        opacity: 0.8;
+        transform: translateX(0) rotate(0deg);
+    }
+    100% {
+        top: 110%;
+        opacity: 0;
+        transform: translateX(var(--drift, 0px)) rotate(var(--rotation, 360deg));
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .envelope-container {
+        width: 90%;
+        min-width: 280px;
+        height: auto;
+        aspect-ratio: 4/3;
+    }
+
+    .lock-icon {
+        font-size: 36px;
+    }
+
+    .letter {
+        padding: 20px;
+    }
+
+    .letter-content h1 {
+        font-size: 30px;
+    }
+
+    .letter-content p {
+        font-size: 24px;
+    }
+
+    .yes-button,
+    .no-button {
+        padding: 12px 30px;
+        font-size: 16px;
+    }
+
+    .modal-container {
+        padding: 30px 20px;
+    }
+
+    .modal-content h2 {
+        font-size: 24px;
+    }
+
+    .modal-content p {
+        font-size: 16px;
+    }
+
+    .grid-cell {
+        font-size: 20px;
+    }
+
+    .current-word {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-grid {
+        gap: 8px;
+    }
+
+    .grid-cell {
+        font-size: 18px;
+    }
+
+    .button-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .yes-button,
+    .no-button {
+        width: 100%;
+        max-width: 250px;
+    }
+}

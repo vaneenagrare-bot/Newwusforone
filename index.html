@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-gradient">
+        <div class="envelope-container" id="envelopeContainer">
+            <div class="envelope">
+                <div class="envelope-flap" id="envelopeFlap"></div>
+                <div class="envelope-body"></div>
+                <div class="lock-icon" id="lockIcon">
+                    <i class="fas fa-lock"></i>
+                </div>
+            </div>
+            <div class="letter" id="letter">
+                <div class="letter-content">
+                    <h1>&#x1F495 For Kiki &#x1F495</h1>
+
+                    <p>
+                        Hi Kiki!
+                        It's been way too long since I've written you a letter.
+                        I decided to put a little twist on it this time around &#x1F605
+                        I hope you like it! It's nothing too complex or crazy, but
+                        I hope you like it &#x1F60A
+                        Anyways, I'm losing the plot right now. I had a really
+                        important question that I wanted to ask you...
+                    </p>
+
+                    <p><strong>Will you be my valentine?</strong> &#x1F49D</p>
+
+                    <div class="button-container">
+                        <button class="yes-button" id="yesButton">Yes! 💕</button>
+                        <button class="no-button" id="noButton">No</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="instruction-text visible" id="instructionText">
+            <strong>Click to open</strong> 💕
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-container" id="modalContainer">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-content" id="modalContent">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Hearts Container for Confetti -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
